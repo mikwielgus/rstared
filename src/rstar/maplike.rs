@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 use maplike::abc::{Container, Keyed};
+use maplike::ctors::WithOne;
 use maplike::iter::{IntoIter, IntoValues, Iter, Values, ValuesFromKeyValuePairs};
-use maplike::ops::{Clear, Get, Insert, Len, Put, Remove, Set, WithOne};
+use maplike::ops::{Clear, Get, Insert, Len, Put, Remove, Set};
 
 use super::{RTree, RTreeObject, RTreeParams};
 
