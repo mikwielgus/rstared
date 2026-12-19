@@ -3,7 +3,7 @@ use crate::rstar::object::PointDistance;
 use crate::rstar::object::RTreeObject;
 use crate::rstar::point::{Point, PointExt};
 use crate::rstar::{aabb::AABB, object::Distance};
-use numlike::elem::{One, Zero};
+use numlike::elem::{FnOne, FnZero};
 
 /// A line defined by a start and and end point.
 ///
@@ -87,7 +87,7 @@ where
         let (p1, p2) = (self.from.clone(), self.to.clone());
         let dir = p2.sub(&p1);
         let s = self.project_point(query_point);
-        if P::Scalar::zero() < s && s < One::one() {
+        if P::Scalar::zero() < s && s < FnOne::one() {
             p1.add(&dir.mul(s))
         } else if s <= P::Scalar::zero() {
             p1

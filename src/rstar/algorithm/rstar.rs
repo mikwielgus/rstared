@@ -6,7 +6,7 @@ use crate::rstar::rtree::RTree;
 use crate::rstar::{envelope::Envelope, object::Distance};
 
 use alloc::vec::Vec;
-use numlike::elem::Zero;
+use numlike::elem::FnZero;
 use numlike::limits::MaxExtended;
 
 /// Inserts points according to the r-star heuristic.
@@ -160,7 +160,7 @@ where
         None | Some(RTreeNode::Leaf(_)) => return usize::MAX,
     };
 
-    let zero: Distance<T> = Zero::zero();
+    let zero: Distance<T> = FnZero::zero();
     let insertion_envelope = to_insert.envelope();
     let mut inclusion_count = 0;
     let mut min_area = Distance::<T>::MAX_EXTENDED;

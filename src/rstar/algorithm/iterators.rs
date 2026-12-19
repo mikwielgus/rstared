@@ -332,9 +332,9 @@ mod test {
     fn test_locate_with_selection_func() {
         use crate::rstar::SelectionFunction;
 
-        struct SelectLeftOfZeroPointFiveFunc;
+        struct SelectLeftOfFnZeroPointFiveFunc;
 
-        impl SelectionFunction<[f64; 2]> for SelectLeftOfZeroPointFiveFunc {
+        impl SelectionFunction<[f64; 2]> for SelectLeftOfFnZeroPointFiveFunc {
             fn should_unpack_parent(&self, parent_envelope: &AABB<[f64; 2]>) -> bool {
                 parent_envelope.lower()[0] < 0.5 || parent_envelope.upper()[0] < 0.5
             }
@@ -344,7 +344,7 @@ mod test {
             }
         }
 
-        let func = SelectLeftOfZeroPointFiveFunc;
+        let func = SelectLeftOfFnZeroPointFiveFunc;
 
         let points = create_random_points(100, SEED_1);
         let tree = RTree::bulk_load(points.clone());

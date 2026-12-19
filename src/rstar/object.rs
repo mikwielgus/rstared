@@ -5,7 +5,7 @@ use crate::rstar::aabb::AABB;
 use crate::rstar::envelope::Envelope;
 use crate::rstar::point::{Point, PointExt};
 
-use numlike::elem::Zero;
+use numlike::elem::FnZero;
 
 /// Type alias for distance scalar types derived from `PointDistance` objects
 #[allow(type_alias_bounds)]
@@ -169,7 +169,7 @@ pub trait PointDistance: RTreeObject {
     /// contained within `self`. Changing this default behavior is advised if calculating the squared distance
     /// is more computationally expensive than a point containment check.
     fn contains_point(&self, point: &<Self::Envelope as Envelope>::Point) -> bool {
-        self.distance_2(point) <= Zero::zero()
+        self.distance_2(point) <= FnZero::zero()
     }
 
     /// Returns the squared distance to this object, or `None` if the distance

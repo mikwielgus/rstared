@@ -1,6 +1,6 @@
 use crate::rstar::point::{Point, PointExt, max_inline};
 use crate::rstar::{Envelope, RTreeObject};
-use numlike::elem::{One, Zero};
+use numlike::elem::{FnOne, FnZero};
 use numlike::limits::{MaxExtended, MinExtended};
 
 #[cfg(feature = "serde")]
@@ -114,7 +114,7 @@ where
     /// Returns the squared distance to the AABB's [min_point](AABB::min_point)
     pub fn distance_2(&self, point: &P) -> P::Scalar {
         if self.contains_point(point) {
-            Zero::zero()
+            FnZero::zero()
         } else {
             self.min_point(point).sub(point).length_2()
         }
@@ -181,7 +181,7 @@ where
     fn min_max_dist_2(&self, point: &P) -> <P as Point>::Scalar {
         let l = self.lower.sub(point);
         let u = self.upper.sub(point);
-        let mut max_diff = (Zero::zero(), Zero::zero(), 0); // diff, min, index
+        let mut max_diff = (FnZero::zero(), FnZero::zero(), 0); // diff, min, index
         let mut result = P::new();
 
         for i in 0..P::DIMENSIONS {
@@ -202,7 +202,7 @@ where
         }
 
         *result.nth_mut(max_diff.2) = max_diff.1;
-        result.fold(Zero::zero(), |acc, curr| acc + curr)
+        result.fold(FnZero::zero(), |acc, curr| acc + curr)
     }
 
     fn center(&self) -> Self::Point {
