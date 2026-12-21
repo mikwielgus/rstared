@@ -1,6 +1,7 @@
 use numlike::alg::PofieldKit;
 use numlike::elem::FnZero;
 use numlike::limits::ExtendedBounds;
+use numlike::types::Vector2;
 
 /// Defines a number type that is compatible with rstar.
 ///
@@ -277,6 +278,40 @@ macro_rules! impl_point_for_tuple {
             }
         }
     };
+}
+
+impl<S> Point for Vector2<S>
+where
+    S: RTreeNum,
+{
+    type Scalar = S;
+
+    const DIMENSIONS: usize = 2;
+
+    fn generate(mut generator: impl FnMut(usize) -> S) -> Self {
+        Vector2 {
+            x: generator(0),
+            y: generator(1),
+        }
+    }
+
+    #[inline]
+    fn nth(&self, index: usize) -> Self::Scalar {
+        match index {
+            0 => self.x.clone(),
+            1 => self.y.clone(),
+            _ => unreachable!(),
+        }
+    }
+
+    #[inline]
+    fn nth_mut(&mut self, index: usize) -> &mut Self::Scalar {
+        match index {
+            0 => &mut self.x,
+            1 => &mut self.y,
+            _ => unreachable!(),
+        }
+    }
 }
 
 impl_point_for_tuple!(0 => a);
